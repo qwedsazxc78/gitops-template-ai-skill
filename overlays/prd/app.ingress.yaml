@@ -1,0 +1,20 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gitops-template-ai-skill
+  namespace: gitops-template-ai-skill
+  annotations:
+    kubernetes.io/ingress.class: nginx
+spec:
+  rules:
+    - host: prd-gitops-template.example.com
+      http:
+        paths:
+          - backend:
+              service:
+                name: gitops-template-ai-skill
+                port:
+                  number: 80
+            path: /
+            pathType: ImplementationSpecific
