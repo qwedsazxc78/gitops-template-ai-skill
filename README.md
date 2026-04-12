@@ -1,37 +1,44 @@
 # gitops-template-ai-skill
 
-給初學者的 Kustomize + ArgoCD GitOps 實作範本，搭配 Zeus AI Agent 進行自動化驗證與程式碼審查。
+[![Kustomize](https://img.shields.io/badge/Kustomize-v1beta1-326CE5?logo=kubernetes&logoColor=white)](https://kustomize.io/)
+[![ArgoCD](https://img.shields.io/badge/ArgoCD-Autopilot-EF7B4D?logo=argo&logoColor=white)](https://argoproj.github.io/cd/)
+[![devops-ai-skill](https://img.shields.io/npm/v/devops-ai-skill?label=devops-ai-skill&color=CB3837&logo=npm)](https://github.com/qwedsazxc78/devops-ai-skill)
+[![License](https://img.shields.io/github/license/qwedsazxc78/gitops-template-ai-skill)](LICENSE)
 
-## 這個 Repo 是什麼？
+[繁體中文](README.zh-TW.md)
 
-本範本提供一套完整的 GitOps 目錄結構，涵蓋三個環境（dev / stg / prd），使用 Kustomize 管理環境差異，並附有 ArgoCD Application CRD 設定。適合想學習 GitOps 工作流程的工程師，或想快速建立標準化專案結構的團隊。
+A Kustomize + ArgoCD GitOps practice template for beginners, with Zeus AI Agent integration for automated validation and code review.
 
-## 目錄結構
+## What is this?
+
+This template provides a complete GitOps directory structure with three environments (dev / stg / prd), using Kustomize for environment-specific configuration and ArgoCD Application CRDs for deployment management. Ideal for engineers learning GitOps workflows or teams looking to bootstrap a standardized project structure.
+
+## Directory Structure
 
 ```
 .
-├── base/                  # 共用 K8s 資源（所有環境共享）
+├── base/                  # Shared K8s resources (all environments)
 │   ├── kustomization.yaml
 │   ├── app.deployment.yaml
 │   ├── app.service.yaml
 │   ├── app.ingress.yaml
 │   ├── app.hpa.yaml
 │   └── app.pdb.yaml
-├── overlays/              # 各環境的 Kustomize 覆蓋層
-│   ├── dev/               # 開發環境設定（replica 少、資源限制寬鬆）
-│   ├── stg/               # 測試環境設定（中等規格）
-│   └── prd/               # 正式環境設定（高可用、嚴格限制）
-├── argocd/                # ArgoCD Application CRD 定義
+├── overlays/              # Per-environment Kustomize overlays
+│   ├── dev/               # Development (fewer replicas, relaxed limits)
+│   ├── stg/               # Staging (moderate specs)
+│   └── prd/               # Production (HA, strict limits)
+├── argocd/                # ArgoCD Application CRD definitions
 │   ├── dev.yaml
 │   ├── stg.yaml
 │   └── prd.yaml
 └── scripts/
-    └── validate.sh        # 本地驗證腳本（kustomize build 全環境）
+    └── validate.sh        # Local validation script (kustomize build all envs)
 ```
 
-## 本地驗證
+## Local Validation
 
-### 單一環境驗證
+### Single Environment
 
 ```bash
 kustomize build overlays/dev
@@ -39,13 +46,14 @@ kustomize build overlays/stg
 kustomize build overlays/prd
 ```
 
-### 全環境一鍵驗證
+### All Environments at Once
 
 ```bash
 bash scripts/validate.sh
 ```
 
-輸出範例：
+Example output:
+
 ```
 === Validating overlays/dev ===
 PASS: overlays/dev
@@ -59,69 +67,36 @@ PASS: overlays/prd
 === Results: 3 passed, 0 failed ===
 ```
 
-## 使用 Zeus AI Agent
+## Using Zeus AI Agent
 
-Zeus 是專為 GitOps 專案設計的 AI Agent，可自動驗證 Kustomize 結構、審查 ArgoCD 設定、並給出改善建議。
+Zeus is an AI Agent designed for GitOps projects. It can automatically validate Kustomize structures, review ArgoCD configurations, and provide actionable improvement suggestions.
 
-### 安裝方式
+### Installation
 
 ```bash
-# 全域安裝（推薦）
+# Global install (recommended)
 npx devops-ai-skill
 
-# 或使用 pnpm
+# Or using pnpm
 pnpm dlx devops-ai-skill
+
+# GitHub: https://github.com/qwedsazxc78/devops-ai-skill
 ```
 
-### 啟動方式
+### Commands
 
-在 Claude Code 中開啟本 Repo，輸入以下指令：
+Open this repo in Claude Code and use the following commands:
 
-| 指令 | 用途 |
-|------|------|
-| `*full` | 完整分析：結構 + 驗證 + 建議 |
-| `*review` | 程式碼審查：YAML 品質與最佳實踐 |
-| `*health` | 健康檢查：快速掃描常見問題 |
-| `*diagram` | 產生架構圖 |
-| `*status` | 顯示各環境部署狀態 |
+| Command | Purpose |
+|---------|---------|
+| `*full` | Full analysis: structure + validation + suggestions |
+| `*review` | Code review: YAML quality & best practices |
+| `*health` | Health check: quick scan for common issues |
+| `*diagram` | Generate architecture diagram |
+| `*status` | Show deployment status per environment |
 
-### 使用步驟
+### Quick Start
 
-1. 安裝 `devops-ai-skill` 套件
-2. 在 Claude Code 開啟本 Repo
-3. 輸入 `*full` 開始完整分析
-
----
-
-## English
-
-A Kustomize + ArgoCD GitOps practice template for beginners, with Zeus AI Agent integration for automated validation and code review.
-
-### What is this?
-
-This template provides a complete GitOps directory structure with three environments (dev / stg / prd), using Kustomize for environment-specific configuration and ArgoCD Application CRDs for deployment management.
-
-### Directory Structure
-
-- `base/` — Shared K8s manifests (Deployment, Service, Ingress, HPA, PDB)
-- `overlays/{dev,stg,prd}/` — Per-environment Kustomize patches
-- `argocd/{dev,stg,prd}.yaml` — ArgoCD Application CRDs
-- `scripts/validate.sh` — Local validation script
-
-### Validate Locally
-
-```bash
-# Single environment
-kustomize build overlays/dev
-
-# All environments at once
-bash scripts/validate.sh
-```
-
-### Use with Zeus Agent
-
-1. Install the plugin: `npx devops-ai-skill`
+1. Install `devops-ai-skill`
 2. Open this repo in Claude Code
-3. Run `*full` for a complete analysis, or `*review` for a focused code review
-
-Zeus will validate Kustomize overlays, check ArgoCD configurations, and provide actionable improvement suggestions.
+3. Run `*full` to start a complete analysis
