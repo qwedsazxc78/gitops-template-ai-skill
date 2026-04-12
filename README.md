@@ -1,13 +1,19 @@
-# gitops-template-ai-skill
+# :zap: GitOps Template AI Skill
 
 [![Kustomize](https://img.shields.io/badge/Kustomize-v1beta1-326CE5?logo=kubernetes&logoColor=white)](https://kustomize.io/)
 [![ArgoCD](https://img.shields.io/badge/ArgoCD-Autopilot-EF7B4D?logo=argo&logoColor=white)](https://argoproj.github.io/cd/)
 [![devops-ai-skill](https://img.shields.io/npm/v/devops-ai-skill?label=devops-ai-skill&color=CB3837&logo=npm)](https://github.com/qwedsazxc78/devops-ai-skill)
 [![License](https://img.shields.io/github/license/qwedsazxc78/gitops-template-ai-skill)](LICENSE)
+[![ENVIRONMENTS](https://img.shields.io/badge/ENVIRONMENTS-3-blue)](#directory-structure)
+[![K8S RESOURCES](https://img.shields.io/badge/K8S_RESOURCES-5-326CE5)](#directory-structure)
+[![OVERLAYS](https://img.shields.io/badge/OVERLAYS-3-green)](#directory-structure)
+[![YAML FILES](https://img.shields.io/badge/YAML_FILES-20-yellow)](#directory-structure)
 
-[繁體中文](README.zh-TW.md)
+> A Kustomize + ArgoCD GitOps practice template for beginners — with **Zeus AI Agent** integration for automated validation and code review.
 
-A Kustomize + ArgoCD GitOps practice template for beginners, with Zeus AI Agent integration for automated validation and code review.
+:rocket: [Quick Start](#quick-start) · :file_folder: [Directory Structure](#directory-structure) · :white_check_mark: [Validation](#local-validation) · :hammer_and_wrench: [Zeus Agent](#using-zeus-ai-agent) · :globe_with_meridians: [GitHub Repo](https://github.com/qwedsazxc78/devops-ai-skill)
+
+English | [繁體中文](README.zh-TW.md)
 
 ## What is this?
 

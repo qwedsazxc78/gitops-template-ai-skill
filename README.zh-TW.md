@@ -1,13 +1,19 @@
-# gitops-template-ai-skill
+# :zap: GitOps Template AI Skill
 
 [![Kustomize](https://img.shields.io/badge/Kustomize-v1beta1-326CE5?logo=kubernetes&logoColor=white)](https://kustomize.io/)
 [![ArgoCD](https://img.shields.io/badge/ArgoCD-Autopilot-EF7B4D?logo=argo&logoColor=white)](https://argoproj.github.io/cd/)
 [![devops-ai-skill](https://img.shields.io/npm/v/devops-ai-skill?label=devops-ai-skill&color=CB3837&logo=npm)](https://github.com/qwedsazxc78/devops-ai-skill)
 [![License](https://img.shields.io/github/license/qwedsazxc78/gitops-template-ai-skill)](LICENSE)
+[![ENVIRONMENTS](https://img.shields.io/badge/ENVIRONMENTS-3-blue)](#目錄結構)
+[![K8S RESOURCES](https://img.shields.io/badge/K8S_RESOURCES-5-326CE5)](#目錄結構)
+[![OVERLAYS](https://img.shields.io/badge/OVERLAYS-3-green)](#目錄結構)
+[![YAML FILES](https://img.shields.io/badge/YAML_FILES-20-yellow)](#目錄結構)
 
-[English](README.md)
+> 給初學者的 Kustomize + ArgoCD GitOps 實作範本 — 搭配 **Zeus AI Agent** 進行自動化驗證與程式碼審查。
 
-給初學者的 Kustomize + ArgoCD GitOps 實作範本，搭配 Zeus AI Agent 進行自動化驗證與程式碼審查。
+:rocket: [快速開始](#使用步驟) · :file_folder: [目錄結構](#目錄結構) · :white_check_mark: [本地驗證](#本地驗證) · :hammer_and_wrench: [Zeus Agent](#使用-zeus-ai-agent) · :globe_with_meridians: [GitHub Repo](https://github.com/qwedsazxc78/devops-ai-skill)
+
+[English](README.md) | 繁體中文
 
 ## 這個 Repo 是什麼？
 
