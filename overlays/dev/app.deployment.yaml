@@ -1,0 +1,52 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gitops-template-ai-skill
+  namespace: gitops-template-ai-skill
+  labels:
+    app: gitops-template-ai-skill
+spec:
+  selector:
+    matchLabels:
+      app: gitops-template-ai-skill
+  template:
+    metadata:
+      labels:
+        app: gitops-template-ai-skill
+    spec:
+      containers:
+        - image: nginx:1.25
+          name: gitops-template-ai-skill
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: gitops-template-ai-skill
+            - secretRef:
+                name: gitops-template-ai-skill-secrets
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 10
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sh", "-c", "sleep 30"]
+      terminationGracePeriodSeconds: 30
