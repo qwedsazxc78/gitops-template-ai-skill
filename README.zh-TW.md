@@ -79,15 +79,41 @@ Zeus 是專為 GitOps 專案設計的 AI Agent，可自動驗證 Kustomize 結�
 
 ### 安裝方式
 
+#### 全域安裝（推薦）
+
+一次安裝，所有專案都能用：
+
 ```bash
-# 全域安裝（推薦）
-npx devops-ai-skill
-
-# 或使用 pnpm
-pnpm dlx devops-ai-skill
-
-# GitHub: https://github.com/qwedsazxc78/devops-ai-skill
+git clone https://github.com/qwedsazxc78/devops-ai-skill.git
+cd devops-ai-skill
+bash scripts/install-global.sh          # 自動偵測已安裝的 CLI
 ```
+
+自動偵測 Claude Code / Codex CLI / Gemini CLI / Antigravity，並安裝至各平台的全域設定路徑。
+
+<details>
+<summary><strong>Marketplace（僅限 Claude Code）</strong></summary>
+
+```bash
+/plugin marketplace add qwedsazxc78/devops-ai-skill
+/plugin install devops@devops-ai-skill
+```
+
+</details>
+
+<details>
+<summary><strong>跨平台（npx skills）— 僅安裝 Skills</strong></summary>
+
+```bash
+# 自動偵測已安裝的 AI agents 並路由 skills
+npx skills add qwedsazxc78/devops-ai-skill
+```
+
+> 僅安裝 9 個 Skills (SKILL.md)，不包含 agents 與 pipelines。完整體驗請使用上方的**全域安裝**方式。
+
+</details>
+
+> 完整安裝選項請參考 [devops-ai-skill repo](https://github.com/qwedsazxc78/devops-ai-skill)。
 
 ### 啟動方式
 

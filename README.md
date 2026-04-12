@@ -79,15 +79,41 @@ Zeus is an AI Agent designed for GitOps projects. It can automatically validate 
 
 ### Installation
 
+#### Global Install (recommended)
+
+Install once, available across ALL projects:
+
 ```bash
-# Global install (recommended)
-npx devops-ai-skill
-
-# Or using pnpm
-pnpm dlx devops-ai-skill
-
-# GitHub: https://github.com/qwedsazxc78/devops-ai-skill
+git clone https://github.com/qwedsazxc78/devops-ai-skill.git
+cd devops-ai-skill
+bash scripts/install-global.sh          # Auto-detect installed CLIs
 ```
+
+Auto-detects Claude Code / Codex CLI / Gemini CLI / Antigravity and installs to their global config paths.
+
+<details>
+<summary><strong>Marketplace (Claude Code only)</strong></summary>
+
+```bash
+/plugin marketplace add qwedsazxc78/devops-ai-skill
+/plugin install devops@devops-ai-skill
+```
+
+</details>
+
+<details>
+<summary><strong>Cross-Platform (npx skills) — Skills only</strong></summary>
+
+```bash
+# Auto-detects installed AI agents and routes skills accordingly
+npx skills add qwedsazxc78/devops-ai-skill
+```
+
+> Installs only the 9 Skills (SKILL.md), not the full pack with agents & pipelines. For the full experience, use **Global Install** above.
+
+</details>
+
+> See the [devops-ai-skill repo](https://github.com/qwedsazxc78/devops-ai-skill) for all install options.
 
 ### Commands
 
