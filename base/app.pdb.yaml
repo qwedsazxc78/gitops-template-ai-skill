@@ -1,0 +1,11 @@
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: gitops-template-ai-skill
+  namespace: gitops-template-ai-skill
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: gitops-template-ai-skill
