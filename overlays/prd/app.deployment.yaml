@@ -7,6 +7,7 @@ metadata:
   labels:
     app: gitops-template-ai-skill
 spec:
+  replicas: 5
   selector:
     matchLabels:
       app: gitops-template-ai-skill

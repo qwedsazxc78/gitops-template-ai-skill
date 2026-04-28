@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: leftover-config
+  namespace: default
+data:
+  legacy: "should-be-removed"
+  reason: "demo-orphan-file-for-iThome-2026"
